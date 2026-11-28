@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "vite",
-    "c": "npm run lint && npm run format",
+    "c": "pnpm run lint && pnpm run format",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "p": "npm run build && npm run preview",
+    "p": "pnpm run build && pnpm run preview",
     "build-only": "vite build",
     "generate-seo": "jiti scripts/generate-seo.ts",
     "type-check": "vue-tsc --build",
