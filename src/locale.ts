@@ -49,6 +49,15 @@ const messages = {
     'A temporary email service with disposable inboxes, email forwarding, and archiving.',
     '支持一次性收件箱、邮件转发和归档的临时邮箱服务',
   ],
+  chiloKit: [
+    'An online toolbox for conversion, code formatting, generation, calculation, and editing. Tools run in your browser without signing in.',
+    '提供格式转换、代码格式化、内容生成、计算和编辑等工具，免登录，输入内容在浏览器中处理。',
+  ],
+  chiloKitPreview: [
+    'Chilo Kit homepage with tool search and categories',
+    '奇洛工具箱首页，包含工具搜索和分类',
+  ],
+  visitWebsite: ['Visit Website', '访问网站'],
   cloudflareAnalytics: [
     'A dashboard for Cloudflare traffic, cache performance, and security at the account and site levels.',
     '集中查看 Cloudflare 账户及各站点的流量、缓存命中率和安全事件',

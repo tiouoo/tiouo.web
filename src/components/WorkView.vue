@@ -94,40 +94,54 @@
         <article
           v-for="project in additionalProjects"
           :key="project.name"
-          class="project-card animate-up">
-          <h3 class="project-title">{{ project.name }}</h3>
-          <p class="project-description">{{ copy[project.description] }}</p>
-          <ul class="tags" :aria-label="copy.technologies">
-            <li
-              v-for="technology in project.technologies"
-              :key="technology"
-              class="p-tag"
-              :style="{ '--tag-color': technologyColors[technology] }">
-              {{ technology }}
-            </li>
-          </ul>
-          <div class="project-actions">
-            <a
-              class="project-action"
-              :href="project.github"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-label="`${project.name} · GitHub`">
-              <span class="iconfont icon-github" aria-hidden="true"></span>
-              <span class="github-label">GitHub</span>
-            </a>
-            <a
-              v-if="project.demo"
-              class="project-action project-demo arrow-action"
-              :href="project.demo"
-              target="_blank"
-              rel="noopener noreferrer">
-              {{ copy.demo }}
-              <span class="arrow-action-icon">
-                <span class="iconfont icon-arrow-right" aria-hidden="true"></span>
-              </span>
-            </a>
+          class="project-card animate-up"
+          :class="{ 'project-card-preview': 'preview' in project }">
+          <div class="project-details">
+            <h3 class="project-title">{{ project.name }}</h3>
+            <p class="project-description">{{ copy[project.description] }}</p>
+            <ul class="tags" :aria-label="copy.technologies">
+              <li
+                v-for="technology in project.technologies"
+                :key="technology"
+                class="p-tag"
+                :style="{ '--tag-color': technologyColors[technology] }">
+                {{ technology }}
+              </li>
+            </ul>
+            <div class="project-actions">
+              <a
+                class="project-action"
+                :href="project.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`${project.name} · GitHub`">
+                <span class="iconfont icon-github" aria-hidden="true"></span>
+                <span class="github-label">GitHub</span>
+              </a>
+              <a
+                v-if="project.demo"
+                class="project-action project-demo arrow-action"
+                :href="project.demo"
+                target="_blank"
+                rel="noopener noreferrer">
+                {{ 'preview' in project ? copy.visitWebsite : copy.demo }}
+                <span class="arrow-action-icon">
+                  <span class="iconfont icon-arrow-right" aria-hidden="true"></span>
+                </span>
+              </a>
+            </div>
           </div>
+          <img
+            v-if="'preview' in project"
+            class="project-preview"
+            :src="project.preview.src"
+            :srcset="project.preview.srcset"
+            sizes="(max-width: 401px) calc(100vw - 82px), 320px"
+            :alt="copy[project.preview.alt]"
+            width="320"
+            height="180"
+            loading="lazy"
+            decoding="async" />
         </article>
       </div>
     </div>
@@ -135,6 +149,9 @@
 </template>
 
 <script setup lang="ts">
+import chiloKit320 from '@/assets/chilo-kit-320.png';
+import chiloKit640 from '@/assets/chilo-kit-640.png';
+import chiloKit960 from '@/assets/chilo-kit-960.png';
 import { copy } from '@/locale';
 import { ref, onMounted, onUnmounted } from 'vue';
 
@@ -150,6 +167,7 @@ const technologyColors = {
   'Cloudflare Email Workers': '251 153 76',
   Turso: '79 220 191',
   Vue: '65 184 131',
+  Web: '230 127 166',
   Hono: '255 140 92',
   'Express.js': '104 163 255',
 };
@@ -161,6 +179,18 @@ const additionalProjects = [
     technologies: ['React', 'JavaScript', 'Cloudflare Email Workers', 'Turso'],
     github: 'https://github.com/tiouoo/tmail',
     demo: 'https://tmail.chilo.top/',
+  },
+  {
+    name: 'Chilo Kit',
+    description: 'chiloKit',
+    technologies: ['Vue', 'Web'],
+    github: 'https://github.com/tiouoo/chilo-kit',
+    demo: 'https://tools.chilo.top/',
+    preview: {
+      src: chiloKit320,
+      srcset: `${chiloKit320} 320w, ${chiloKit640} 640w, ${chiloKit960} 960w`,
+      alt: 'chiloKitPreview',
+    },
   },
   {
     name: 'Cloudflare Analytics',
@@ -221,8 +251,32 @@ onUnmounted(() => {
   background: color-mix(in srgb, black 90%, white);
 }
 
-.project-card-wide {
+.project-card-wide,
+.project-card-preview {
   grid-column: 1 / -1;
+}
+
+.project-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-card-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  justify-self: center;
+  border-radius: 10px;
+  image-rendering: auto;
 }
 
 .project-title {
@@ -236,6 +290,10 @@ onUnmounted(() => {
   color: rgb(255 255 255 / 75%);
   font-size: 0.9375rem;
   line-height: 1.45;
+}
+
+.project-card-preview .project-description {
+  max-width: 52ch;
 }
 
 .tags,
@@ -307,6 +365,12 @@ onUnmounted(() => {
 }
 
 @media (min-width: 768px) {
+  .project-card-preview {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    column-gap: 24px;
+    align-items: center;
+  }
+
   .project-card-wide {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
